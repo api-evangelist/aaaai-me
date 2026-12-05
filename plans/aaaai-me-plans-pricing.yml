@@ -1,0 +1,91 @@
+# Pricing transcribed from the provider's own page — see provenance. Numbers are quoted, not derived.
+generated: '2026-10-28'
+method: searched
+source: https://aaaai.me/pay/
+sources:
+- https://aaaai.me/pay/
+provenance:
+  tool: engine/economics/harvest_pricing.py
+  run: 20261028T161713
+  grounding: every price_text was found verbatim in the fetched page text
+audience: business-product
+pricing_basis: tiered-subscription
+delivery:
+  delivery: unclear
+  method: page
+  read: '2026-10-28'
+published: true
+note: Payment page for AAA AI subscription; prices in multiple currencies plus wallet/crypto top-up fees.
+  Agent self-purchase via crypto API mentioned but no separate API pricing.
+plan_count: 4
+plans:
+- name: Monthly subscription
+  price_text: $20/month
+  price: 20
+  currency: USD
+  period: month
+  unit: user
+  included_quota: 'Monthly subscription: $20 USD, €20 EUR, £20 GBP, or 1 500 ₽ via SBP.'
+- name: СБП — Russia
+  price_text: 1 500 ₽ / user / month
+  price: 1500
+  currency: RUB
+  period: month
+  unit: user
+  included_quota: Pay via the Faster Payments System (SBP)
+- name: Wallet top-up
+  price_text: 3% fee
+  price: 3
+  period: per-use
+  unit: top-up
+  included_quota: 97% is credited; USDT/USDC convert into AAA 1:1 after the fee
+- name: VISA virtual cards
+  price_text: VISA virtual cards from $7
+  price: 7
+  currency: USD
+  period: one-time
+  unit: card
+  included_quota: 1.40% load
+rate_limit_statements:
+- 'RUB/SBP: live rate, min 500 ₽'
+x-canonical:
+  generated: '2026-12-04'
+  vocabulary: engine/economics/plans-canonical.yml
+  models:
+  - seat
+  - subscription
+  units:
+  - seat
+  plans:
+  - name: Monthly subscription
+    access: other
+    model: seat
+    model_how: derived
+    units:
+    - seat
+    periods:
+    - month
+  - name: СБП — Russia
+    access: other
+    model: seat
+    model_how: derived
+    units:
+    - seat
+    periods:
+    - month
+  - name: Wallet top-up
+    access: other
+    model: subscription
+    model_how: derived
+    units:
+    - other
+    periods:
+    - other
+  - name: VISA virtual cards
+    access: other
+    model: subscription
+    model_how: derived
+    units:
+    - other
+    periods:
+    - one-time
